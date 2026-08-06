@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07111d" />
+    <title>Cyber Security Study Book</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.7.76/pdf.min.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-card">
+          <div class="brand-badge">CS</div>
+          <div>
+            <h1>Cyber Study</h1>
+            <p>Premium reading lab</p>
+          </div>
+        </div>
+
+        <section class="panel-card">
+          <div class="panel-title">Library</div>
+          <div id="bookList" class="book-list"></div>
+          <label class="upload-btn">
+            <span>Upload Book</span>
+            <input id="bookUpload" type="file" accept=".txt,.html,.pdf" hidden />
+          </label>
+        </section>
+
+        <section class="panel-card">
+          <div class="panel-title">Table of Contents</div>
+          <div id="tocList" class="toc-list"></div>
+        </section>
+
+        <section class="panel-card">
+          <div class="panel-title">Bookmarks</div>
+          <div id="bookmarkList" class="stack-list"></div>
+        </section>
+
+        <section class="panel-card">
+          <div class="panel-title">Notes</div>
+          <div id="noteList" class="stack-list"></div>
+        </section>
+
+        <section class="panel-card">
+          <div class="panel-title">Favorites & History</div>
+          <div id="favoriteList" class="stack-list small"></div>
+          <div id="historyList" class="stack-list small"></div>
+        </section>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div class="topbar-group search-group">
+            <input id="searchInput" type="text" placeholder="Search page content" />
+            <button id="searchButton" class="pill-btn">Search</button>
+          </div>
+          <div class="topbar-group">
+            <button class="icon-btn" data-action="theme">Theme</button>
+            <button class="icon-btn" data-action="highlight-yellow">Highlight</button>
+            <button class="icon-btn" data-action="underline">Underline</button>
+            <button class="icon-btn" data-action="note">Note</button>
+            <button class="icon-btn" data-action="bookmark">Bookmark</button>
+            <button class="icon-btn" data-action="read-aloud">Read Aloud</button>
+            <button class="icon-btn" data-action="settings">Settings</button>
+          </div>
+        </header>
+
+        <section class="hero-card">
+          <div>
+            <div class="eyebrow">Cyber Security Study Book</div>
+            <h2>“Every page you master today becomes your shield against tomorrow's cyber threats. Keep learning, keep securing the future.”</h2>
+            <p>— Shoo</p>
+          </div>
+          <div class="hero-stats">
+            <div><strong id="heroPages">0</strong><span>Pages</span></div>
+            <div><strong id="heroProgress">0%</strong><span>Read</span></div>
+            <div><strong id="heroTime">0 min</strong><span>Study Time</span></div>
+          </div>
+        </section>
+
+        <section class="controls-panel">
+          <div class="control-row">
+            <label>Font Size <input id="fontSizeRange" type="range" min="14" max="24" value="18" /></label>
+            <label>Line Spacing <input id="lineSpacingRange" type="range" min="1.2" max="2" step="0.1" value="1.6" /></label>
+            <label>Zoom <input id="zoomRange" type="range" min="80" max="140" value="100" /></label>
+            <select id="fontFamilySelect">
+              <option value="Georgia">Georgia</option>
+              <option value="Times New Roman">Times New Roman</option>
+              <option value="Arial">Arial</option>
+              <option value="Inter">Inter</option>
+            </select>
+            <label>Speed <input id="ttsSpeedRange" type="range" min="0.5" max="2" step="0.1" value="1" /></label>
+            <label>Volume <input id="ttsVolumeRange" type="range" min="0" max="1" step="0.1" value="1" /></label>
+            <select id="voiceSelect">
+              <option value="">Default Voice</option>
+            </select>
+          </div>
+          <div class="control-row secondary-row">
+            <button class="pill-btn" data-action="theme-light">Light</button>
+            <button class="pill-btn" data-action="theme-dark">Dark</button>
+            <button class="pill-btn" data-action="theme-sepia">Sepia</button>
+            <button class="pill-btn" data-action="two-page">Two Page</button>
+            <button class="pill-btn" data-action="fullscreen">Full Screen</button>
+            <button class="pill-btn" data-action="export">Export Notes</button>
+            <button class="pill-btn" data-action="import">Import Notes</button>
+            <input id="importInput" type="file" accept="application/json" hidden />
+          </div>
+        </section>
+
+        <section class="reader-card">
+          <div class="reader-toolbar">
+            <div class="reader-nav">
+              <button class="icon-btn" data-action="prev-page">◀ Prev</button>
+              <button class="icon-btn" data-action="next-page">Next ▶</button>
+              <input id="pageJumpInput" type="number" min="1" value="1" />
+              <button class="icon-btn" data-action="jump-page">Jump</button>
+            </div>
+            <div class="reader-nav right-nav">
+              <button class="icon-btn" data-action="favorite">Favorite</button>
+              <button class="icon-btn" data-action="toggle-tts">Play/Pause</button>
+              <button class="icon-btn" data-action="prev-paragraph">◁</button>
+              <button class="icon-btn" data-action="next-paragraph">▷</button>
+            </div>
+          </div>
+
+          <div class="reader-area" id="readerArea"></div>
+        </section>
+
+        <section class="search-results-card">
+          <div class="panel-title">Search Results</div>
+          <div id="searchResults" class="search-results"></div>
+        </section>
+
+        <footer class="statusbar">
+          <div>Page <span id="statusPage">1</span> / <span id="statusTotal">1</span></div>
+          <div>Progress <span id="statusProgress">0%</span></div>
+          <div>Reading Time <span id="statusTime">0 min</span></div>
+          <div id="ttsStatus">Read Aloud: Stopped</div>
+        </footer>
+      </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="./app.js?v=2"></script>
+  </body>
+</html>
