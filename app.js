@@ -7,6 +7,7 @@ const sampleBook = {
   createdAt: new Date().toISOString(),
   content: `Cyber security is the discipline of protecting networks, systems, and data from unauthorized access and misuse. In modern organizations, every device and every endpoint is a possible entry point, and strong defense begins with awareness, discipline, and layered controls.
 
+
 A secure environment combines technical controls such as encryption, multi-factor authentication, firewalls, and monitoring. It also depends on well-trained users who can spot suspicious emails, verify unusual prompts, and report incidents early.
 
 Threat intelligence helps defenders understand common attack patterns such as phishing, ransomware, credential theft, and social engineering. By studying attacker behavior, security teams can improve detection rules, build better response playbooks, and reduce the impact of compromise.
